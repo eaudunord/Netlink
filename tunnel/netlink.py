@@ -4,7 +4,7 @@ Created on Thu May 19 08:01:31 2022
 
 @author: joe
 """
-#netlink_version=202610071802
+#netlink_version=202612111341
 import sys
 
 if __name__ == "__main__":
@@ -918,20 +918,20 @@ class Netlink:
                     try:
                         self.udp.sendto(b'PING_SHIRO', opponent)
                         last_ping_sent = time.time()
-                    except ConnectionResetError:
+                    except socket.error:
                         pass
                     ping = time.time()
                 ready = select.select([self.udp],[],[],0.001)
                 if ready[0]:
                     try:
                         packetSet, remote = self.udp.recvfrom(1024)
-                    except ConnectionResetError:
+                    except socket.error:
                         continue
 
                     if packetSet == b'PING_SHIRO':
                         try:
                             self.udp.sendto(b'PONG_SHIRO', opponent)
-                        except ConnectionResetError:
+                        except socket.error:
                             pass
                         continue
                     elif packetSet == b'PONG_SHIRO':
@@ -1027,7 +1027,7 @@ class Netlink:
             # UDP send to improve hole punching probability
             try:
                 self.udp.sendto(b'OPEN_SHIRO', opponent)
-            except ConnectionResetError:
+            except socket.error:
                 pass
 
             while not stop.is_set():
@@ -1091,7 +1091,7 @@ class Netlink:
                             if ready[1]:
                                 try:
                                     self.udp.sendto(self.packetSplit.join(packets), opponent)
-                                except ConnectionResetError:
+                                except socket.error:
                                     pass
 
                         if self.printout:

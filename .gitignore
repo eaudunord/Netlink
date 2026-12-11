@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.bat
+*.bak
 dreampi.py
 releases/
 versions/
